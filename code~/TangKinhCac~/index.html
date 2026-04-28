@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tàng Kinh Các - NRO CNN</title>
+    <!-- Github Markdown CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.3.0/github-markdown-dark.min.css">
+    <!-- Highlight JS CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --sidebar-bg: rgba(22, 27, 34, 0.7);
+            --border-color: #30363d;
+            --text-main: #c9d1d9;
+            --text-muted: #8b949e;
+            --accent: #58a6ff;
+            --folder-color: #d2a8ff;
+        }
+        
+        * { box-sizing: border-box; }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Glassmorphism Sidebar */
+        #sidebar {
+            width: 350px;
+            background: var(--sidebar-bg);
+            backdrop-filter: blur(10px);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.5);
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(180deg, rgba(48,54,61,0.5) 0%, transparent 100%);
+        }
+        .sidebar-header h2 {
+            margin: 0;
+            font-size: 1.3rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(88,166,255,0.4);
+        }
+
+        #tree-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 15px 10px;
+        }
+        
+        #tree-container::-webkit-scrollbar { width: 6px; }
+        #tree-container::-webkit-scrollbar-thumb { background: #484f58; border-radius: 3px; }
+
+        .tree-item {
+            padding: 4px 0;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+        
+        .tree-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: all 0.2s;
+            user-select: none;
+            color: var(--text-muted);
+        }
+        
+        .tree-label:hover {
+            background-color: rgba(177, 186, 196, 0.12);
+        }
+        
+        .tree-label.is-folder {
+            color: var(--folder-color);
+            font-weight: 600;
+        }
+        
+        .tree-label.is-md {
+            color: var(--text-main);
+        }
+        .tree-label.is-md:hover {
+            color: var(--accent);
+            transform: translateX(4px);
+        }
+        
+        .tree-label.active {
+            background-color: rgba(56, 139, 253, 0.15);
+            color: var(--accent);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 6px 6px 0;
+        }
+
+        .tree-children {
+            margin-left: 20px;
+            border-left: 1px solid var(--border-color);
+            padding-left: 10px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .tree-children.open {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Content Area */
+        #content-area {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 40px;
+            scroll-behavior: smooth;
+        }
+        
+        #content-area::-webkit-scrollbar { width: 8px; }
+        #content-area::-webkit-scrollbar-thumb { background: #484f58; border-radius: 4px; }
+
+        .markdown-body {
+            max-width: 900px;
+            margin: 0 auto;
+            background: transparent !important;
+            padding-bottom: 100px;
+        }
+
+        /* Tweak markdown styles to look more premium */
+        .markdown-body h1 {
+            color: var(--accent);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+        
+        .markdown-body a {
+            color: #79c0ff;
+            text-decoration: none;
+        }
+        .markdown-body a:hover {
+            text-decoration: underline;
+        }
+        
+        .markdown-body table th {
+            background-color: rgba(88, 166, 255, 0.1);
+        }
+
+        /* Empty State */
+        .empty-state {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            text-align: center;
+        }
+        .empty-state h1 { color: var(--accent); opacity: 0.5; font-size: 4rem; margin-bottom: 10px;}
+    </style>
+</head>
+<body>
+
+    <div id="sidebar">
+        <div class="sidebar-header">
+            <span style="font-size: 1.5rem">📜</span>
+            <h2>Tàng Kinh Các</h2>
+        </div>
+        <div id="tree-container">
+            <div style="text-align:center; padding: 20px; color: #8b949e;">Đang tụ khí đan điền...</div>
+        </div>
+    </div>
+
+    <div id="content-area">
+        <div id="markdown-view" class="markdown-body">
+            <div class="empty-state">
+                <h1>☯</h1>
+                <p>Hãy chọn một bí kíp bên trái để bắt đầu tham ngộ.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/11.1.0/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    
+    <script>
+        marked.setOptions({
+            highlight: function(code, lang) {
+                const language = hljs.getLanguage(lang) ? lang : 'plaintext';
+                return hljs.highlight(code, { language }).value;
+            },
+            gfm: true,
+            breaks: true
+        });
+
+        const treeContainer = document.getElementById('tree-container');
+        const markdownView = document.getElementById('markdown-view');
+
+        // Fetch tree
+        fetch('/api/tree')
+            .then(res => res.json())
+            .then(data => {
+                treeContainer.innerHTML = '';
+                const rootUl = document.createElement('div');
+                data.forEach(node => rootUl.appendChild(createTreeNode(node)));
+                treeContainer.appendChild(rootUl);
+            })
+            .catch(err => {
+                treeContainer.innerHTML = `<div style="color:red; padding: 10px;">Lỗi tẩu hỏa nhập ma: ${err.message}</div>`;
+            });
+
+        function createTreeNode(node) {
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'tree-item';
+
+            const labelDiv = document.createElement('div');
+            labelDiv.className = 'tree-label';
+            
+            if (node.type === 'directory') {
+                labelDiv.classList.add('is-folder');
+                labelDiv.innerHTML = `<span>📁</span> <span>${node.name}</span>`;
+                
+                const childrenDiv = document.createElement('div');
+                childrenDiv.className = 'tree-children';
+                node.children.forEach(child => childrenDiv.appendChild(createTreeNode(child)));
+                
+                labelDiv.onclick = () => {
+                    childrenDiv.classList.toggle('open');
+                    const icon = labelDiv.querySelector('span');
+                    icon.textContent = childrenDiv.classList.contains('open') ? '📂' : '📁';
+                };
+                
+                // Tự động mở các thư mục quan trọng
+                if(node.name === 'Assets' || node.name === 'HeThongGameplay' || node.name === 'LinhTrung') {
+                     childrenDiv.classList.add('open');
+                     labelDiv.querySelector('span').textContent = '📂';
+                }
+
+                itemDiv.appendChild(labelDiv);
+                itemDiv.appendChild(childrenDiv);
+            } else {
+                if (node.isMd) {
+                    labelDiv.classList.add('is-md');
+                    labelDiv.innerHTML = `<span>📄</span> <span>${node.name}</span>`;
+                    labelDiv.onclick = () => loadMarkdown(node.path, labelDiv);
+                } else {
+                    labelDiv.innerHTML = `<span style="opacity:0.4">🔒</span> <span style="opacity:0.6">${node.name}</span>`;
+                    labelDiv.onclick = () => alert("Mật thất! Chỉ có thể đọc bí kíp (.md) tại đây!");
+                }
+                itemDiv.appendChild(labelDiv);
+            }
+
+            return itemDiv;
+        }
+
+        // Lấy đường dẫn tuyệt đối (giả lập) để giải quyết relative links
+        function getAbsolutePath(base, relative) {
+            const stack = base.split('/');
+            stack.pop(); // bỏ file name
+            const parts = relative.split('/');
+            for (let i=0; i<parts.length; i++) {
+                if (parts[i] == '.') continue;
+                if (parts[i] == '..') stack.pop();
+                else stack.push(parts[i]);
+            }
+            return stack.join('/');
+        }
+
+        function loadMarkdown(path, element) {
+            document.querySelectorAll('.tree-label').forEach(el => el.classList.remove('active'));
+            if(element) element.classList.add('active');
+
+            markdownView.innerHTML = '<div class="empty-state"><p>Đang xuất hồn đọc sách...</p></div>';
+
+            fetch(`/api/file?path=${encodeURIComponent(path)}`)
+                .then(res => {
+                    if (!res.ok) throw new Error("Không thể tải bí kíp");
+                    return res.text();
+                })
+                .then(text => {
+                    markdownView.innerHTML = marked.parse(text);
+                    
+                    // Bắt sự kiện click link nội bộ
+                    markdownView.querySelectorAll('a').forEach(a => {
+                        const href = a.getAttribute('href');
+                        // Nếu là link file .md
+                        if (href && !href.startsWith('http') && href.endsWith('.md')) {
+                            a.onclick = (e) => {
+                                e.preventDefault();
+                                const targetPath = getAbsolutePath(path, href);
+                                loadMarkdown(targetPath, null); 
+                            };
+                        }
+                    });
+                    
+                    document.getElementById('content-area').scrollTop = 0;
+                })
+                .catch(err => {
+                    markdownView.innerHTML = `<div class="empty-state"><p style="color:red">Tẩu hỏa nhập ma: ${err.message}</p></div>`;
+                });
+        }
+    </script>
+</body>
+</html>

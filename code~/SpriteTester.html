@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprite AI Tester - NRO CNN</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --panel-bg: rgba(22, 27, 34, 0.8);
+            --border-color: #30363d;
+            --accent: #58a6ff;
+            --text: #c9d1d9;
+            --text-muted: #8b949e;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #sidebar {
+            width: 320px;
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            border-right: 1px solid var(--border-color);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: auto;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.3);
+        }
+
+        h2 { margin: 0 0 10px 0; font-size: 1.2rem; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; }
+
+        .control-group { display: flex; flex-direction: column; gap: 8px; }
+        label { font-size: 0.85rem; color: var(--text-muted); }
+        
+        input[type="number"], input[type="range"], select {
+            background: #161b22;
+            border: 1px solid var(--border-color);
+            color: var(--text);
+            padding: 8px;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        input[type="file"] { display: none; }
+        .btn-upload {
+            background: var(--accent);
+            color: white;
+            padding: 12px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+        .btn-upload:hover { opacity: 0.9; }
+
+        .playback-controls {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            background: #21262d;
+            border: 1px solid var(--border-color);
+            color: var(--text);
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+        button:hover { background: #30363d; }
+        button.active { background: var(--accent); color: white; }
+
+        #main-view {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background-image: 
+                linear-gradient(45deg, #161b22 25%, transparent 25%),
+                linear-gradient(-45deg, #161b22 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #161b22 75%),
+                linear-gradient(-45deg, transparent 75%, #161b22 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        }
+
+        canvas {
+            image-rendering: pixelated;
+            max-width: 90%;
+            max-height: 90%;
+            box-shadow: 0 0 40px rgba(0,0,0,0.5);
+        }
+
+        #grid-overlay {
+            position: absolute;
+            pointer-events: none;
+            border: 1px solid rgba(88, 166, 255, 0.3);
+        }
+
+        .info {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.6);
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+<div id="sidebar">
+    <h2>☯ Sprite Tester</h2>
+    
+    <label class="btn-upload" for="spriteInput">Tải Lên Sprite Sheet</label>
+    <input type="file" id="spriteInput" accept="image/*">
+
+    <div class="control-group">
+        <label>Cấu Hình Lưới (Grid)</label>
+        <div style="display: flex; gap: 10px;">
+            <div style="flex:1">
+                <label style="font-size: 0.7rem">Cột (Cols)</label>
+                <input type="number" id="cols" value="4" min="1" style="width: 100%">
+            </div>
+            <div style="flex:1">
+                <label style="font-size: 0.7rem">Hàng (Rows)</label>
+                <input type="number" id="rows" value="1" min="1" style="width: 100%">
+            </div>
+        </div>
+    </div>
+
+    <div class="control-group">
+        <label>Số Sprite Cần Chạy</label>
+        <input type="number" id="totalFrames" value="4" min="1">
+    </div>
+
+    <div class="control-group">
+        <label>Tốc Độ (FPS): <span id="fpsVal">12</span></label>
+        <input type="range" id="fps" min="1" max="60" value="12">
+    </div>
+
+    <div class="control-group">
+        <label>Thu Phóng (Zoom): <span id="zoomVal">4x</span></label>
+        <input type="range" id="zoom" min="1" max="20" value="4">
+    </div>
+
+    <div class="control-group">
+        <label>Điều Khiển</label>
+        <div class="playback-controls">
+            <button id="prevBtn">⏮</button>
+            <button id="playBtn" class="active">⏸</button>
+            <button id="nextBtn">⏭</button>
+        </div>
+    </div>
+
+    <div class="control-group">
+        <label>Chế Độ Lặp</label>
+        <select id="loopMode">
+            <option value="loop">Lặp Lại (Loop)</option>
+            <option value="pingpong">Ping Pong</option>
+        </select>
+    </div>
+
+    <div class="control-group">
+        <label><input type="checkbox" id="showGrid" checked> Hiển Thị Lưới Căn Tâm</label>
+    </div>
+</div>
+
+<div id="main-view">
+    <canvas id="canvas"></canvas>
+    <div id="grid-overlay"></div>
+    <div class="info" id="fileInfo">Chưa có ảnh nào được chọn</div>
+</div>
+
+<script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const spriteInput = document.getElementById('spriteInput');
+    const colsInput = document.getElementById('cols');
+    const rowsInput = document.getElementById('rows');
+    const totalFramesInput = document.getElementById('totalFrames');
+    const fpsInput = document.getElementById('fps');
+    const zoomInput = document.getElementById('zoom');
+    const playBtn = document.getElementById('playBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const loopMode = document.getElementById('loopMode');
+    const showGrid = document.getElementById('showGrid');
+    const gridOverlay = document.getElementById('grid-overlay');
+
+    let img = new Image();
+    let currentFrame = 0;
+    let isPlaying = true;
+    let lastTime = 0;
+    let frameDirection = 1;
+
+    spriteInput.onchange = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (event) => {
+            img.src = event.target.result;
+            img.onload = () => {
+                document.getElementById('fileInfo').textContent = `${file.name} (${img.width}x${img.height})`;
+                update();
+            };
+        };
+        reader.readAsDataURL(file);
+    };
+
+    function update() {
+        const cols = parseInt(colsInput.value);
+        const rows = parseInt(rowsInput.value);
+        const frameWidth = img.width / cols;
+        const frameHeight = img.height / rows;
+        const zoom = parseInt(zoomInput.value);
+
+        canvas.width = frameWidth * zoom;
+        canvas.height = frameHeight * zoom;
+        
+        gridOverlay.style.width = canvas.width + 'px';
+        gridOverlay.style.height = canvas.height + 'px';
+        gridOverlay.style.display = showGrid.checked ? 'block' : 'none';
+
+        draw();
+    }
+
+    function draw() {
+        if (!img.complete || !img.src) return;
+
+        const cols = parseInt(colsInput.value);
+        const rows = parseInt(rowsInput.value);
+        const total = parseInt(totalFramesInput.value);
+        const frameWidth = img.width / cols;
+        const frameHeight = img.height / rows;
+        const zoom = parseInt(zoomInput.value);
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const fx = (currentFrame % cols) * frameWidth;
+        const fy = Math.floor(currentFrame / cols) * frameHeight;
+
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(img, fx, fy, frameWidth, frameHeight, 0, 0, canvas.width, canvas.height);
+    }
+
+    function animate(time) {
+        const fps = parseInt(fpsInput.value);
+        const total = parseInt(totalFramesInput.value);
+        const interval = 1000 / fps;
+
+        if (isPlaying && time - lastTime >= interval) {
+            lastTime = time;
+            
+            if (loopMode.value === 'loop') {
+                currentFrame = (currentFrame + 1) % total;
+            } else {
+                currentFrame += frameDirection;
+                if (currentFrame >= total - 1 || currentFrame <= 0) {
+                    frameDirection *= -1;
+                }
+            }
+            draw();
+        }
+        requestAnimationFrame(animate);
+    }
+
+    playBtn.onclick = () => {
+        isPlaying = !isPlaying;
+        playBtn.textContent = isPlaying ? '⏸' : '▶';
+        playBtn.classList.toggle('active', isPlaying);
+    };
+
+    nextBtn.onclick = () => {
+        isPlaying = false;
+        playBtn.textContent = '▶';
+        playBtn.classList.remove('active');
+        currentFrame = (currentFrame + 1) % parseInt(totalFramesInput.value);
+        draw();
+    };
+
+    prevBtn.onclick = () => {
+        isPlaying = false;
+        playBtn.textContent = '▶';
+        playBtn.classList.remove('active');
+        const total = parseInt(totalFramesInput.value);
+        currentFrame = (currentFrame - 1 + total) % total;
+        draw();
+    };
+
+    fpsInput.oninput = () => document.getElementById('fpsVal').textContent = fpsInput.value;
+    zoomInput.oninput = () => {
+        document.getElementById('zoomVal').textContent = zoomInput.value + 'x';
+        update();
+    };
+    colsInput.oninput = update;
+    rowsInput.oninput = update;
+    showGrid.onchange = update;
+
+    requestAnimationFrame(animate);
+</script>
+
+</body>
+</html>

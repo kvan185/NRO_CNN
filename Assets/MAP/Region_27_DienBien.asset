@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6563cb30061962241b16eef5d160f280, type: 3}
+  m_Name: Region_27_DienBien
+  m_EditorClassIdentifier: 
+  regionID: 27
+  regionName: "\u0110i\u1EC7n Bi\xEAn"
+  description: 
+  sceneName: Scene_27_DienBien
+  adjacentRegions:
+  - {fileID: 11400000, guid: 6ae93df6541221848b137e21697de24d, type: 2}
+  - {fileID: 11400000, guid: 77886feb2a58bb641b71245ad7e0e2a9, type: 2}
+  mapIcon: {fileID: 0}

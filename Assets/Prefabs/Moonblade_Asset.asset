@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff6853fd5d13ca64180204c62cc2a442, type: 3}
+  m_Name: Moonblade_Asset
+  m_EditorClassIdentifier: 
+  guName: "Nguy\u1EC7t Quang C\u1ED5"
+  rank: 1
+  essenceCost: 10
+  cooldown: 0.5
+  icon: {fileID: 0}
+  description: 
+  guType: 0
+  damage: 10
+  attackRange: 12
+  projectilePrefab: {fileID: 377805272713856800, guid: 1a5d458ac35fa8f4281cb34b2cedbf52, type: 3}
+  speed: 10

@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 0
+    path: Assets/Scenes/SampleScene.unity
+    guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/Scene_1_HaNoi.unity
+    guid: 1e35ae0d7ed92704cbb345f40327f9e1
+  - enabled: 1
+    path: Assets/Scenes/Scene_2_TPHCM.unity
+    guid: 8d562c917224c914ca92d8d64e872178
+  - enabled: 1
+    path: Assets/Scenes/Scene_3_HaiPhong.unity
+    guid: e04f1d0469ac5fd4287ff4fe10f4e65c
+  - enabled: 1
+    path: Assets/Scenes/Scene_4_DaNang.unity
+    guid: ea42db4dfe30f394fa2a1bc9ac41b06f
+  - enabled: 1
+    path: Assets/Scenes/Scene_5_CanTho.unity
+    guid: abc6e05b1b537b94cbf2f5e447cf662f
+  - enabled: 1
+    path: Assets/Scenes/Scene_6_Hue.unity
+    guid: b4a2aa4262ebd8f428a61e0c311bfa86
+  - enabled: 1
+    path: Assets/Scenes/Scene_7_TuyenQuang.unity
+    guid: 43a47f9e179d1c44e9802fa5907ff242
+  - enabled: 1
+    path: Assets/Scenes/Scene_8_LaoCai.unity
+    guid: 5a3a010d3e232984ab9baac740c99153
+  - enabled: 1
+    path: Assets/Scenes/Scene_9_ThaiNguyen.unity
+    guid: e950e45b6eea2f649a10eb9d5c68260d
+  - enabled: 1
+    path: Assets/Scenes/Scene_10_PhuTho.unity
+    guid: 623754e071ccd7d41b2e93618774b5f5
+  - enabled: 1
+    path: Assets/Scenes/Scene_11_BacNinh.unity
+    guid: 55ff3e68d6069e949a12f942229fb68e
+  - enabled: 1
+    path: Assets/Scenes/Scene_12_HungYen.unity
+    guid: afa9f64930ed29441bec1fa76859fa7a
+  - enabled: 1
+    path: Assets/Scenes/Scene_13_NinhBinh.unity
+    guid: 0636667d438e2d048a3490ffd05a178c
+  - enabled: 1
+    path: Assets/Scenes/Scene_14_QuangTri.unity
+    guid: 6a869595b2add5145a89453c21ce84bf
+  - enabled: 1
+    path: Assets/Scenes/Scene_15_QuangNgai.unity
+    guid: 80731b3353f7d184ca27d673d26b1293
+  - enabled: 1
+    path: Assets/Scenes/Scene_16_GiaLai.unity
+    guid: 0975761c63751e943973b1f7e36a29eb
+  - enabled: 1
+    path: Assets/Scenes/Scene_17_KhanhHoa.unity
+    guid: 26230e8b36e190e4fa7a4355066f9fe3
+  - enabled: 1
+    path: Assets/Scenes/Scene_18_LamDong.unity
+    guid: 148dddf9c0bd8484082f172c22d385b1
+  - enabled: 1
+    path: Assets/Scenes/Scene_19_DakLak.unity
+    guid: dc014951e8112684b8f9f6eb9238bdd6
+  - enabled: 1
+    path: Assets/Scenes/Scene_20_DongNai.unity
+    guid: 419da1aa878fabe408a21cff7dfd229b
+  - enabled: 1
+    path: Assets/Scenes/Scene_21_TayNinh.unity
+    guid: f07726a9523fe7d4a8357e1466455e1e
+  - enabled: 1
+    path: Assets/Scenes/Scene_22_VinhLong.unity
+    guid: 55f0f4e3dbd82e0459ad6d1a1d1674e7
+  - enabled: 1
+    path: Assets/Scenes/Scene_23_DongThap.unity
+    guid: 2f979bc61476703438dbd59567584c62
+  - enabled: 1
+    path: Assets/Scenes/Scene_24_CaMau.unity
+    guid: 9940a753b973a4f40a2fa8efa70aca50
+  - enabled: 1
+    path: Assets/Scenes/Scene_25_AnGiang.unity
+    guid: 8fc758b70a246c64a9f0851fc5142cbf
+  - enabled: 1
+    path: Assets/Scenes/Scene_26_LaiChau.unity
+    guid: e5c22300b3671464cbe1b1bc1f917da6
+  - enabled: 1
+    path: Assets/Scenes/Scene_27_DienBien.unity
+    guid: d45dff5ac72b15e49ab098cb09fec82a
+  - enabled: 1
+    path: Assets/Scenes/Scene_28_SonLa.unity
+    guid: 5a24726bf556d4f4a96cd37633b682a4
+  - enabled: 1
+    path: Assets/Scenes/Scene_29_LangSon.unity
+    guid: 9634e598813214f49bf9355a8e337de1
+  - enabled: 1
+    path: Assets/Scenes/Scene_30_QuangNinh.unity
+    guid: e78c0e137abaf9d498fe403152d4ca03
+  - enabled: 1
+    path: Assets/Scenes/Scene_31_ThanhHoa.unity
+    guid: c826b928e337a9b4db52229ad3f13e8b
+  - enabled: 1
+    path: Assets/Scenes/Scene_32_NgheAn.unity
+    guid: 107e471c7988c6b459bc52ad20f3ea97
+  - enabled: 1
+    path: Assets/Scenes/Scene_33_HaTinh.unity
+    guid: 22ba2fe804d236648a9ee220c16dec30
+  - enabled: 1
+    path: Assets/Scenes/Scene_34_CaoBang.unity
+    guid: 4895521f98b9e9640b2442a4e5816c91
+  m_configObjects:
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  m_UseUCBPForAssetBundles: 0

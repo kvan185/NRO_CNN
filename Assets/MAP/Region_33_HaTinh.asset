@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6563cb30061962241b16eef5d160f280, type: 3}
+  m_Name: Region_33_HaTinh
+  m_EditorClassIdentifier: 
+  regionID: 33
+  regionName: "H\xE0 T\u0129nh"
+  description: 
+  sceneName: Scene_33_HaTinh
+  adjacentRegions:
+  - {fileID: 11400000, guid: b24d6933c20bab14abe1c5ba70e92bd6, type: 2}
+  - {fileID: 11400000, guid: 195fd7489b3d3d448875b85c764208dc, type: 2}
+  mapIcon: {fileID: 0}

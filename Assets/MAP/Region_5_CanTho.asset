@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6563cb30061962241b16eef5d160f280, type: 3}
+  m_Name: Region_5_CanTho
+  m_EditorClassIdentifier: 
+  regionID: 5
+  regionName: "C\u1EA7n Th\u01A1"
+  description: 
+  sceneName: Scene_5_CanTho
+  adjacentRegions:
+  - {fileID: 11400000, guid: c9db934b76c963145a7893ee043d0582, type: 2}
+  - {fileID: 11400000, guid: 0d924fc4268c63b47aab665e0ec1c14f, type: 2}
+  - {fileID: 11400000, guid: c9e94e4a96fe4fc489591bafc2f4904b, type: 2}
+  - {fileID: 11400000, guid: 09ac6e494bb439f489a9f3fa504bc4ac, type: 2}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  mapIcon: {fileID: 0}
